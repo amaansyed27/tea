@@ -10,7 +10,7 @@ import { tmpdir } from "node:os";
 test("named targets, API checks, data and visual evidence", async () => {
   const dir = mkdtempSync(join(tmpdir(), "tea-test-")),
     kit = createToolkit();
-  const service = createServer((req, res) => res.end('{"alive":true}'));
+  const service = createServer((_, res) => res.end('{"alive":true}'));
   await new Promise<void>((ok) => service.listen(0, "127.0.0.1", ok));
   try {
     process.env.TEA_CONFIG = join(dir, "targets.json");
@@ -24,7 +24,7 @@ test("named targets, API checks, data and visual evidence", async () => {
         },
         files: {
           draft: resolve("examples/draft.json"),
-          preview: resolve("docs/report.png"),
+          preview: resolve("docs/blind-test.png"),
         },
         commands: { version: { file: process.execPath, args: ["--version"] } },
       }),

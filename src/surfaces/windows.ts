@@ -1,6 +1,5 @@
 import { spawn } from "node:child_process";
 import { createInterface } from "node:readline";
-import { readFileSync } from "node:fs";
 import { z } from "zod";
 import { named, type WindowsApp } from "../core/config.ts";
 import { TeaError, type Code } from "../core/errors.ts";

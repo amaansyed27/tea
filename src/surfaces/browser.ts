@@ -7,7 +7,7 @@ import type { Launch } from "../core/surface.ts";
 import { listen, pageSurface } from "./page.ts";
 import { chromium, devices, firefox, webkit } from "./playwright.ts";
 
-export const engines = { chromium, firefox, webkit };
+const engines = { chromium, firefox, webkit };
 export const engineName = () =>
   z
     .enum(["chromium", "firefox", "webkit"], {

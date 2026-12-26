@@ -1,6 +1,6 @@
 # Configuration
 
-A web app needs no configuration. Everything else gets a name in `tea.json`, in your project folder.
+A web app needs no configuration. Everything else gets a name in `tea.json`, in your project folder. A complete example is in [examples/tea.json](../examples/tea.json).
 
 ```json
 {

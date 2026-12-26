@@ -57,7 +57,7 @@ test("MCP client can distinguish a lying save message from durable data", async 
   }
 });
 test("loopback application can be inspected without sending input", async () => {
-  const server = createServer((req, res) => {
+  const server = createServer((_, res) => {
     res.setHeader("Content-Type", "text/html");
     res.end("<button>Continue</button>");
   });

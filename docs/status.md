@@ -1,6 +1,6 @@
 # What has been verified
 
-Everything here ran on one Windows 11 laptop with Node 26 and version 0.1.0 of the code. Nothing has run on macOS or Linux, and the [workflows](../.github/workflows) for tests and releases have never run.
+The table below is from one Windows 11 laptop with Node 26 and version 0.1.0 of the code. The [automated tests](../.github/workflows/check.yml), which cover web pages, MCP, the command line and setup, also passed on GitHub's Linux and Windows machines with Node 24. There is no macOS result yet, and the [release workflow](../.github/workflows/release.yml) has never run.
 
 The code was restructured on 25 December 2026. The table says what has run since then.
 

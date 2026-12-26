@@ -34,7 +34,7 @@ export async function readResponse(response: Response, limit: number) {
     }
   return Buffer.concat(chunks).toString();
 }
-export function lookup(data: unknown, path: string[]) {
+function lookup(data: unknown, path: string[]) {
   let current = data;
   for (const key of path) {
     if (

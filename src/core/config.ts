@@ -64,7 +64,7 @@ const config = z.strictObject({
     )
     .default({}),
 });
-export type Kind = "apps" | "commands" | "requests" | "files" | "devices";
+type Kind = "apps" | "commands" | "requests" | "files" | "devices";
 
 /** Where named targets live: TEA_CONFIG, or tea.json in the project. */
 export function configPath() {
