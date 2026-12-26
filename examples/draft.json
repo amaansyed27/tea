@@ -1,0 +1,19 @@
+{
+  "target": "fixed",
+  "steps": [
+    {
+      "op": "fill",
+      "role": "textbox",
+      "name": "Field notes",
+      "value": "Hello TEA"
+    },
+    { "op": "click", "role": "button", "name": "Save draft" },
+    { "op": "reload" },
+    {
+      "op": "value",
+      "role": "textbox",
+      "name": "Field notes",
+      "value": "Hello TEA"
+    }
+  ]
+}

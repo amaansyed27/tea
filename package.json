@@ -1,0 +1,74 @@
+{
+  "name": "tea-agents",
+  "version": "0.1.0",
+  "description": "Lets a coding agent use your app and prove what happened: web, desktop and Android, over MCP, CLI or JavaScript",
+  "homepage": "https://github.com/amaansyed27/tea#readme",
+  "bugs": "https://github.com/amaansyed27/tea/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amaansyed27/tea.git"
+  },
+  "mcpName": "io.github.amaansyed27/tea",
+  "scripts": {
+    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "prepack": "npm run build",
+    "setup": "node src/cli.ts setup",
+    "tea": "node src/cli.ts",
+    "demo": "node src/cli.ts demo",
+    "mcp": "node src/cli.ts mcp",
+    "test": "node --test test/*.test.ts",
+    "check": "tsc",
+    "docs": "node scripts/catalog.mjs",
+    "format": "prettier --write src test scripts"
+  },
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "axe-core": "^4.14.1",
+    "playwright": "^1.66.1",
+    "pngjs": "^7.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pngjs": "^6.0.5",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "tea": "dist/cli.js",
+    "tea-agents": "dist/cli.js"
+  },
+  "exports": "./dist/index.js",
+  "files": [
+    "dist",
+    "skills",
+    "examples",
+    "fixtures",
+    "helpers"
+  ],
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "testing",
+    "ai-agents",
+    "agent-skills",
+    "blind-test",
+    "usability-testing",
+    "e2e",
+    "ui-testing",
+    "playwright",
+    "android",
+    "windows",
+    "claude-code",
+    "codex"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

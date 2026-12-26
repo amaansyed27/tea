@@ -1,0 +1,25 @@
+[
+  {
+    "tool": "tea_matrix",
+    "input": {
+      "target": "fixed",
+      "profiles": ["Desktop Chrome", "Pixel 7", "iPad Mini landscape"],
+      "steps": [
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Field notes",
+          "value": "Kochi"
+        },
+        { "op": "click", "role": "button", "name": "Save draft" },
+        { "op": "reload" },
+        {
+          "op": "value",
+          "role": "textbox",
+          "name": "Field notes",
+          "value": "Kochi"
+        }
+      ]
+    }
+  }
+]

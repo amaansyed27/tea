@@ -1,0 +1,20 @@
+{
+  "commands": { "node-version": { "file": "node", "args": ["--version"] } },
+  "files": {
+    "case": "draft.json",
+    "guide": "../README.md",
+    "preview": "../docs/report.png"
+  },
+  "requests": { "health": { "url": "http://127.0.0.1:5173/health" } },
+  "devices": {
+    "android": {
+      "url": "http://127.0.0.1:4723",
+      "capabilities": {
+        "platformName": "Android",
+        "appium:automationName": "UiAutomator2",
+        "appium:appPackage": "com.android.settings",
+        "appium:appActivity": ".Settings"
+      }
+    }
+  }
+}

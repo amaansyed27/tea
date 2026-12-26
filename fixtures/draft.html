@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta charset="utf-8" /><title>Draft desk</title>
+  <style>
+    body {
+      margin: 12vh auto;
+      width: min(85%, 640px);
+      background: #f5f4ef;
+      color: #1b3430;
+      font: 18px system-ui;
+    }
+    h1 {
+      font: normal 52px Georgia;
+    }
+    textarea {
+      display: block;
+      box-sizing: border-box;
+      width: 100%;
+      margin: 12px 0 20px;
+      padding: 24px;
+      border: 1px solid #becac1;
+      border-radius: 8px;
+      font: 22px Georgia;
+      resize: vertical;
+    }
+    button {
+      background: #12614d;
+      color: white;
+      padding: 12px 24px;
+      border: 0;
+      border-radius: 6px;
+      font: inherit;
+      cursor: pointer;
+    }
+    output {
+      margin-left: 16px;
+    }
+  </style>
+  <main>
+    <h1>Draft desk</h1>
+    <label>Field notes<textarea rows="6"></textarea></label
+    ><button>Save draft</button><output></output>
+  </main>
+  <script>
+    const note = document.querySelector("textarea"),
+      statusLine = document.querySelector("output");
+    note.value = localStorage.draft || "";
+    note.oninput = () => (statusLine.value = "Unsaved");
+    document.querySelector("button").onclick = () => {
+      if (location.search !== "?broken") localStorage.draft = note.value;
+      statusLine.value = "Saved";
+    };
+  </script>
+</html>

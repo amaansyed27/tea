@@ -1,0 +1,14 @@
+{
+  "apps": {
+    "calculator": {
+      "platform": "windows",
+      "file": "calc.exe",
+      "title": "Calculator"
+    },
+    "clock": {
+      "platform": "android",
+      "serial": "emulator-5580",
+      "package": "com.google.android.deskclock"
+    }
+  }
+}

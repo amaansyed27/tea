@@ -1,0 +1,27 @@
+[
+  { "tool": "tea_start", "input": { "target": "fixed" } },
+  { "tool": "tea_layout" },
+  { "tool": "tea_accessibility" },
+  {
+    "tool": "tea_run",
+    "input": {
+      "steps": [
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Field notes",
+          "value": "Hello"
+        },
+        { "op": "click", "role": "button", "name": "Save draft" },
+        { "op": "reload" },
+        {
+          "op": "value",
+          "role": "textbox",
+          "name": "Field notes",
+          "value": "Hello"
+        }
+      ]
+    }
+  },
+  { "tool": "tea_finish" }
+]

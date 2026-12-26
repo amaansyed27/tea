@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Khata</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      font: 16px/1.5 system-ui;
+      color: #1d2420;
+    }
+    nav {
+      background: #eef2ec;
+      padding: 20px 12px;
+    }
+    h1 {
+      font-size: 20px;
+      margin: 0 12px 16px;
+    }
+    nav button {
+      display: block;
+      width: 100%;
+      padding: 6px 12px;
+      border: 0;
+      border-radius: 6px;
+      background: none;
+      text-align: left;
+      font: inherit;
+      cursor: pointer;
+    }
+    nav [aria-pressed="true"] {
+      background: #2f6b4a;
+      color: #fff;
+    }
+    main {
+      padding: 20px 28px;
+    }
+    h2 {
+      font-size: 32px;
+      font-weight: 500;
+      margin: 0;
+    }
+    form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0 8px;
+    }
+    main input,
+    main select,
+    main button {
+      font: inherit;
+      padding: 6px 10px;
+      border: 1px solid #c4ccc5;
+      border-radius: 6px;
+      background: #fff;
+    }
+    #message {
+      margin: 0;
+      min-height: 24px;
+      color: #2f6b4a;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    td,
+    th {
+      text-align: left;
+      padding: 7px 8px;
+      border-bottom: 1px solid #e2e7e1;
+    }
+    td button {
+      margin-right: 6px;
+    }
+  </style>
+  <nav>
+    <h1>Khata</h1>
+    <div id="tags"></div>
+  </nav>
+  <main>
+    <h2 id="total"></h2>
+    <form>
+      <input name="title" aria-label="What" placeholder="What did you buy?" />
+      <input name="amount" aria-label="Amount" placeholder="Amount" />
+      <select name="tag" aria-label="Category"></select>
+      <button>Add expense</button>
+    </form>
+    <p role="status" id="message"></p>
+    <table>
+      <thead>
+        <tr>
+          <th>What</th>
+          <th>Category</th>
+          <th>Amount</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </main>
+  <script>
+    const TAGS = ["Food", "Travel", "Groceries", "Bills", "Fun", "Study"];
+    const $ = (s) => document.querySelector(s);
+    const rupees = (n) => "₹" + n.toLocaleString("en-IN");
+    let expenses = [];
+    let filter = "All";
+    let editing;
+
+    const shown = () =>
+      expenses.filter((e) => filter === "All" || e.tag === filter);
+    const say = (text) => ($("#message").textContent = text);
+    const send = (method, path = "", body) =>
+      fetch("/api/expenses" + path, { method, body: JSON.stringify(body) });
+
+    function button(text, label, onclick) {
+      const b = Object.assign(document.createElement("button"), { onclick });
+      b.textContent = text;
+      b.setAttribute("aria-label", label);
+      return b;
+    }
+    function row(...cells) {
+      const tr = document.createElement("tr");
+      for (const c of cells) {
+        const td = document.createElement("td");
+        td.append(...[c].flat());
+        tr.append(td);
+      }
+      return tr;
+    }
+    function field(label, value) {
+      const input = document.createElement("input");
+      input.setAttribute("aria-label", label);
+      input.value = value;
+      return input;
+    }
+    function editRow(e) {
+      const title = field("Edit name", e.title);
+      const amount = field("Edit amount", e.amount);
+      const save = async () => {
+        e.title = title.value;
+        e.amount = Number(amount.value);
+        editing = undefined;
+        await send("PUT", "/" + e.id, e);
+        say("Changes saved");
+        draw();
+      };
+      return row(title, e.tag, amount, button("Save", "Save", save));
+    }
+    function draw() {
+      $("#total").textContent =
+        "Total " + rupees(shown().reduce((sum, e) => sum + e.amount, 0));
+      $("#tags").replaceChildren(
+        ...["All", ...TAGS].map((t) => {
+          const b = button(t, t, () => {
+            filter = t;
+            draw();
+          });
+          b.setAttribute("aria-pressed", t === filter);
+          return b;
+        }),
+      );
+      $("tbody").replaceChildren(
+        ...shown().map((e, i) => {
+          if (e.id === editing) return editRow(e);
+          const edit = button("Edit", "Edit " + e.title, () => {
+            editing = e.id;
+            draw();
+          });
+          const remove = button("Delete", "Delete " + e.title, async () => {
+            const [gone] = expenses.splice(i, 1);
+            await send("DELETE", "/" + gone.id);
+            say("Deleted " + e.title);
+            draw();
+          });
+          return row(e.title, e.tag, rupees(e.amount), [edit, remove]);
+        }),
+      );
+    }
+    $("form").onsubmit = async (event) => {
+      event.preventDefault();
+      const form = event.target;
+      const res = await send("POST", "", Object.fromEntries(new FormData(form)));
+      const added = await res.json();
+      if (!res.ok) throw new Error(added.error);
+      expenses.push(added);
+      form.reset();
+      say("Added");
+      draw();
+    };
+    $("select").append(...TAGS.map((t) => new Option(t, t)));
+    send("GET")
+      .then((res) => res.json())
+      .then((all) => {
+        expenses = all;
+        draw();
+      });
+  </script>
+</html>

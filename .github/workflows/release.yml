@@ -1,0 +1,50 @@
+# Push a tag such as v0.1.0 to publish that version to npm and the MCP registry.
+# The first version of a new npm package has to be published by hand. See CONTRIBUTING.md.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      MCP_PUBLISHER: v1.8.28
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - run: npm ci
+      - name: The tag, package.json and server.json must agree
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          test "$version" = "$(node -p 'require("./package.json").version')"
+          test "$version" = "$(node -p 'require("./server.json").version')"
+      - run: npm run setup -- --browser
+      - run: npm run check && npm test
+      - name: Publish to npm, unless this version is there already
+        run: |
+          spec="$(node -p 'const p=require("./package.json");p.name+"@"+p.version')"
+          npm view "$spec" version >/dev/null 2>&1 || npm publish
+      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+      - name: Get the MCP registry publisher
+        run: |
+          file=mcp-publisher_linux_amd64.tar.gz
+          url="https://github.com/modelcontextprotocol/registry/releases/download/$MCP_PUBLISHER"
+          curl -fsSLO "$url/$file"
+          curl -fsSLO "$url/$file.sigstore.json"
+          cosign verify-blob "$file" --bundle "$file.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/$MCP_PUBLISHER" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com
+          tar xzf "$file" mcp-publisher
+      - name: Publish to the MCP registry
+        run: |
+          spec="$(node -p 'const p=require("./package.json");p.name+"@"+p.version')"
+          for i in $(seq 20); do npm view "$spec" version && break; sleep 15; done
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
